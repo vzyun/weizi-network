@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="威梓网络 - 专业网络科技服务提供商，致力于为企业提供全方位的网络解决方案">
+  <title>威梓网络 - 专业网络科技服务商</title>
+  <style>
+    :root {
+      --primary: #0052d9;
+      --primary-light: #366ef4;
+      --primary-dark: #0035b3;
+      --accent: #00a4ff;
+      --bg-dark: #0a1f44;
+      --bg-card: #ffffff;
+      --text: #1a1a2e;
+      --text-light: #6b7280;
+      --bg-section: #f5f7fa;
+      --gradient-blue: linear-gradient(135deg, #0a1f44 0%, #0052d9 50%, #00a4ff 100%);
+      --gradient-card: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: var(--text); background: #fff; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ---- Nav ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,31,68,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0 5%; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: #fff; cursor: pointer; }
+    nav .logo svg { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 15px; transition: 0.3s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-btn {
+      background: var(--primary); color: #fff; padding: 8px 20px; border-radius: 6px;
+      font-size: 14px; font-weight: 600; transition: 0.3s;
+    }
+    .nav-btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .menu-toggle { display: none; color: #fff; font-size: 28px; cursor: pointer; }
+
+    /* ---- Hero ---- */
+    .hero {
+      min-height: 100vh;
+      background: var(--gradient-blue);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,164,255,0.15) 0%, transparent 70%);
+      top: -200px; right: -200px; animation: float 8s ease-in-out infinite;
+    }
+    .hero::after {
+      content: ''; position: absolute; width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,82,217,0.2) 0%, transparent 70%);
+      bottom: -100px; left: -100px; animation: float 10s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,-30px); }
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 64px); color: #fff; font-weight: 800; margin-bottom: 20px; }
+    .hero h1 span { background: linear-gradient(90deg, #00a4ff, #66ccff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: clamp(16px, 2vw, 20px); color: rgba(255,255,255,0.7); margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff; padding: 14px 36px; border-radius: 8px;
+      font-size: 16px; font-weight: 700; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: #33b5ff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,164,255,0.3); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 34px; border-radius: 8px;
+      font-size: 16px; font-weight: 600; transition: 0.3s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+    /* ---- Stats ---- */
+    .stats { background: var(--bg-dark); padding: 60px 5%; }
+    .stats-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; }
+    .stat-item { text-align: center; }
+    .stat-item .num { font-size: 40px; font-weight: 800; background: linear-gradient(90deg, #00a4ff, #66ccff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-item .label { color: rgba(255,255,255,0.6); margin-top: 8px; font-size: 14px; }
+
+    /* ---- Section common ---- */
+    .section { padding: 100px 5%; }
+    .section-title { text-align: center; margin-bottom: 60px; }
+    .section-title h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; margin-bottom: 12px; }
+    .section-title h2 span { color: var(--primary); }
+    .section-title p { color: var(--text-light); font-size: 16px; max-width: 600px; margin: 0 auto; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ---- Services ---- */
+    .services { background: var(--bg-section); }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .service-card {
+      background: #fff; border-radius: 16px; padding: 40px 30px;
+      transition: 0.4s; border: 1px solid #eef2f7; text-align: center;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,82,217,0.12); border-color: var(--primary); }
+    .service-card .icon { width: 64px; height: 64px; margin: 0 auto 20px; background: var(--gradient-card); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .service-card h3 { font-size: 20px; margin-bottom: 12px; }
+    .service-card p { color: var(--text-light); font-size: 14px; line-height: 1.7; }
+
+    /* ---- Cases ---- */
+    .cases-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .case-card {
+      border-radius: 16px; overflow: hidden; border: 1px solid #eef2f7;
+      transition: 0.4s; background: #fff;
+    }
+    .case-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,82,217,0.1); }
+    .case-img { height: 200px; background: var(--gradient-card); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .case-body { padding: 24px; }
+    .case-body h4 { font-size: 18px; margin-bottom: 8px; }
+    .case-body p { color: var(--text-light); font-size: 13px; }
+    .case-tag {
+      display: inline-block; background: #e8f4fd; color: var(--primary); font-size: 12px;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; font-weight: 600;
+    }
+
+    /* ---- Features ---- */
+    .features { background: var(--bg-section); }
+    .features-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; }
+    .feature-item { display: flex; gap: 20px; }
+    .feature-item .icon { width: 56px; height: 56px; min-width: 56px; background: var(--primary); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; }
+    .feature-item h4 { font-size: 18px; margin-bottom: 8px; }
+    .feature-item p { color: var(--text-light); font-size: 14px; }
+
+    /* ---- CTA ---- */
+    .cta {
+      background: var(--gradient-blue); text-align: center; padding: 80px 5%;
+      position: relative; overflow: hidden;
+    }
+    .cta h2 { color: #fff; font-size: clamp(24px, 4vw, 36px); margin-bottom: 16px; }
+    .cta p { color: rgba(255,255,255,0.7); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* ---- Footer ---- */
+    footer {
+      background: #061430; color: rgba(255,255,255,0.6); padding: 60px 5% 30px;
+    }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand h3 { color: #fff; font-size: 22px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .footer-brand p { font-size: 14px; line-height: 1.8; }
+    .footer-col h4 { color: #fff; font-size: 15px; margin-bottom: 16px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.5); font-size: 14px; padding: 4px 0; transition: 0.3s; }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    .footer-social { display: flex; gap: 16px; }
+    .footer-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); transition: 0.3s; font-size: 16px; }
+    .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---- Mobile ---- */
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: fixed; top: 64px; left: 0; right: 0; background: rgba(10,31,68,0.98); flex-direction: column; padding: 24px; gap: 20px; }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); gap: 20px; }
+      .services-grid, .cases-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; align-items: center; }
+    }
+
+    /* ---- Animations ---- */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="6" fill="#0052d9"/><path d="M10 22V10l12 6-12 6z" fill="#fff"/></svg>
+    威梓网络
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="#services">服务</a>
+    <a href="#cases">案例</a>
+    <a href="#features">优势</a>
+    <a href="#contact" class="nav-btn">联系我们</a>
+  </div>
+  <div class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>用技术驱动 <span>商业未来</span></h1>
+    <p>威梓网络致力于为企业提供专业的网站建设、小程序开发、系统定制等全方位网络科技服务，让每一个企业都拥有强大的数字化能力。</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">了解服务 →</a>
+      <a href="#contact" class="btn-outline">联系我们</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="num">500+</div><div class="label">服务客户</div></div>
+    <div class="stat-item"><div class="num">98%</div><div class="label">客户好评率</div></div>
+    <div class="stat-item"><div class="num">800+</div><div class="label">项目案例</div></div>
+    <div class="stat-item"><div class="num">10+</div><div class="label">行业经验</div></div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>我们的<span>服务</span></h2>
+      <p>提供从策划到上线的一站式网络科技服务，助力企业数字化转型</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="icon">🌐</div>
+        <h3>网站建设</h3>
+        <p>企业官网、营销落地页、电商平台、门户网站，响应式设计适配全端设备</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon">📱</div>
+        <h3>小程序开发</h3>
+        <p>微信小程序、支付宝小程序，从功能规划到上线发布一条龙服务</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon">⚙️</div>
+        <h3>系统定制</h3>
+        <p>CRM管理系统、OA办公系统、进销存系统等企业级软件定制开发</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon">🎨</div>
+        <h3>UI/UX设计</h3>
+        <p>品牌视觉设计、App界面设计、后台管理界面设计，让产品更好用更好看</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon">📊</div>
+        <h3>SEO优化</h3>
+        <p>搜索引擎优化、关键词排名、网站数据分析，提升线上曝光和转化</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon">☁️</div>
+        <h3>云服务</h3>
+        <p>服务器运维、CDN加速、网络安全防护，保障业务稳定高效运行</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cases -->
+<section class="section" id="cases">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>精选<span>案例</span></h2>
+      <p>我们服务了数百家企业，以下是部分代表性项目</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card fade-in">
+        <div class="case-img">🏢</div>
+        <div class="case-body">
+          <span class="case-tag">企业官网</span>
+          <h4>云智科技有限公司</h4>
+          <p>全站定制设计，品牌形象塑造，日均访问量提升 300%</p>
+        </div>
+      </div>
+      <div class="case-card fade-in">
+        <div class="case-img">🛒</div>
+        <div class="case-body">
+          <span class="case-tag">电商平台</span>
+          <h4>优品汇商城</h4>
+          <p>B2B2C多商户电商系统，月交易额突破 500 万</p>
+        </div>
+      </div>
+      <div class="case-card fade-in">
+        <div class="case-img">📱</div>
+        <div class="case-body">
+          <span class="case-tag">小程序</span>
+          <h4>速点外卖</h4>
+          <p>校园外卖配送小程序，覆盖 5 所高校，用户量 3 万+</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section features" id="features">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>为什么选择<span>威梓</span></h2>
+      <p>我们不只是写代码，更是用技术为你创造价值</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item fade-in">
+        <div class="icon">🚀</div>
+        <div><h4>快速上线</h4><p>标准化开发流程，项目周期缩短 30%，让你的想法快速落地</p></div>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="icon">🛡️</div>
+        <div><h4>安全可靠</h4><p>代码安全审计+数据加密+7x24小时运维监控，全方位守护</p></div>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="icon">💎</div>
+        <div><h4>品质保障</h4><p>资深团队+严格品控，交付前多轮测试确保产品高质量</p></div>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="icon">🤝</div>
+        <div><h4>售后无忧</h4><p>项目交付后继续提供技术支持和维护服务，随时响应你的需求</p></div>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="icon">📈</div>
+        <div><h4>数据驱动</h4><p>产品内置数据分析能力，用数据帮你做决策优化</p></div>
+      </div>
+      <div class="feature-item fade-in">
+        <div class="icon">💰</div>
+        <div><h4>性价比高</h4><p>灵活的定价方案，中小企业也能享受高品质技术开发服务</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <h2>准备好开始了吗？</h2>
+  <p>无论你的想法是大是小，我们都愿意倾听，用专业的技术帮你实现</p>
+  <a href="mailto:vzyun@qq.com" class="btn-primary">📧 联系邮箱：vzyun@qq.com</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>▶ 威梓网络</h3>
+      <p>专注于网络科技服务，为企业提供网站建设、小程序开发、系统定制等一站式数字化解决方案。用技术驱动商业未来。</p>
+    </div>
+    <div class="footer-col">
+      <h4>服务</h4>
+      <a href="#">网站建设</a>
+      <a href="#">小程序开发</a>
+      <a href="#">系统定制</a>
+      <a href="#">UI/UX设计</a>
+    </div>
+    <div class="footer-col">
+      <h4>支持</h4>
+      <a href="#">帮助中心</a>
+      <a href="#">文档</a>
+      <a href="#">FAQ</a>
+      <a href="#">技术支持</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <a href="#">vzyun@qq.com</a>
+      <a href="#">四川省自贡市</a>
+      <a href="#">周一至周五 9:00-18:00</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 威梓网络. All rights reserved.</span>
+    <div class="footer-social">
+      <a href="#" title="微信">💬</a>
+      <a href="mailto:vzyun@qq.com" title="邮箱">✉️</a>
+      <a href="https://github.com/vzyun" title="GitHub">🐙</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 滚动动画
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // 关闭移动端菜单（点击链接后）
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  }));
+
+  // 平滑滚动
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  }));
+</script>
+</body>
+</html>
